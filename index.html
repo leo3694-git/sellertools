@@ -1012,6 +1012,77 @@
             from { transform: translateY(1rem); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
+
+        /* 🎯 活動計價快算工具 */
+        .theme-card-promo {
+            border: 1px solid rgba(217, 119, 6, 0.25) !important;
+            background: rgba(217, 119, 6, 0.02) !important;
+        }
+
+        .promo-calc-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 0.25rem;
+            align-items: end;
+        }
+
+        @media (max-width: 1200px) {
+            .promo-calc-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .promo-calc-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .promo-calc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .promo-result-card {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 1200px) {
+            .promo-result-card {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .promo-result-card {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 580px) {
+            .promo-result-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .promo-label {
+            color: #d97706;
+            font-size: 0.72rem;
+            white-space: nowrap;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .promo-label-sub {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
     </style>
 </head>
 <body>
@@ -1042,6 +1113,47 @@
             💡 偵測到您目前是直接雙擊開啟網頁。由於瀏覽器的隱私安全限制，此模式下 JavaScript 無法自動載入本地 Excel 檔案。<br>
             <strong>✨ 完美免上傳方案：</strong> 請<strong>雙擊執行資料夾中的『啟動價格計算器.bat』</strong>，網頁便可完美自動加載本地 Excel，無需任何手動上傳！或是您可以直接將檔案上傳至 GitHub Pages。當然，您仍然可以像以前一樣<strong>直接拖放這兩個 Excel 檔案</strong>至下方虛線框進行上傳。
         </p>
+    </div>
+
+    <!-- 🎯 活動計價快算工具 -->
+    <div class="glass-card theme-card-promo" style="position: relative; z-index: 55;">
+        <h2 style="font-size:1.15rem; font-family:'Outfit',sans-serif; margin-bottom:1rem; display:flex; align-items:center; gap:0.4rem; color: #d97706;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:20px; height:20px; stroke:#d97706;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            🎯 活動計價快算工具（輸入成本與售價，即時判斷盈虧）
+        </h2>
+        <div class="promo-calc-grid">
+            <!-- 1. 商品成本 -->
+            <div class="input-group">
+                <label class="promo-label">商品成本 (RMB)</label>
+                <input type="number" id="promoCost" class="input-control" value="100" step="1" min="0" oninput="calculatePromoPrice()">
+            </div>
+            <!-- 2. 活動售價 -->
+            <div class="input-group">
+                <label class="promo-label">活動售價 (RMB)</label>
+                <input type="number" id="promoSellingPrice" class="input-control" value="200" step="1" min="0" oninput="calculatePromoPrice()">
+            </div>
+            <!-- 3. 平台佣金 -->
+            <div class="input-group">
+                <label class="promo-label">平台佣金 (%)</label>
+                <input type="number" id="promoPlatformFee" class="input-control" value="12" step="0.1" min="0" max="99" oninput="calculatePromoPrice()">
+            </div>
+            <!-- 4. 標準運費 (買家付，但平台抽佣含運費) -->
+            <div class="input-group">
+                <label class="promo-label">標準運費 (RMB) <span class="promo-label-sub">買家付</span></label>
+                <input type="number" id="promoShippingFee" class="input-control" value="0" step="0.1" min="0" placeholder="查無憂標準" oninput="calculatePromoPrice()">
+            </div>
+            <!-- 5. 其他成本 -->
+            <div class="input-group">
+                <label class="promo-label">其他成本 (RMB) <span class="promo-label-sub">選填</span></label>
+                <input type="number" id="promoOtherCost" class="input-control" value="0" step="0.1" min="0" oninput="calculatePromoPrice()">
+            </div>
+        </div>
+        <!-- Results Panel -->
+        <div id="promoResultPanel" class="promo-result-card">
+            <!-- Rendered dynamically by calculatePromoPrice() -->
+        </div>
     </div>
 
     <!-- Live Currency Converter Widget -->
@@ -1565,6 +1677,7 @@
         setupDropdownTrigger();
         setupManualDropdownTrigger();
         calculateManualPrice(); // Compute manual calculator default state
+        calculatePromoPrice(); // Compute promo pricing calculator default state
         autoLoadExcelFiles();
         fetchRealTimeExchangeRate();
     });
@@ -2172,6 +2285,101 @@
         return baseFee;
     }
 
+    // 🎯 活動計價快算工具
+    function calculatePromoPrice() {
+        const cost = parseFloat(document.getElementById('promoCost').value) || 0;
+        const sellingPrice = parseFloat(document.getElementById('promoSellingPrice').value) || 0;
+        const feePercent = parseFloat(document.getElementById('promoPlatformFee').value) || 12;
+        const shippingFee = parseFloat(document.getElementById('promoShippingFee').value) || 0;
+        const otherCost = parseFloat(document.getElementById('promoOtherCost').value) || 0;
+
+        // 核心公式：平台佣金 = (售價 + 運費) × 佣金%
+        const feeRate = feePercent / 100;
+        const platformFeeAmount = (sellingPrice + shippingFee) * feeRate;
+        // 運費的佣金部分（買家付運費，但平台抽佣含運費，所以這部分是你的隱性成本）
+        const shippingFeeCost = shippingFee * feeRate;
+        // 實收金額 = 售價 - 平台佣金
+        const netRevenue = sellingPrice - platformFeeAmount;
+        // 總成本 = 商品成本 + 其他成本
+        const totalCost = cost + otherCost;
+        // 淨利潤 = 實收 - 總成本
+        const profit = netRevenue - totalCost;
+        // 利潤率 = 淨利潤 ÷ 總成本
+        const profitRate = totalCost > 0 ? (profit / totalCost) * 100 : (profit > 0 ? Infinity : 0);
+        const isPositive = profit >= 0;
+
+        // 保本售價：售價使得 售價 - (售價 + 運費) × 佣金% = 總成本
+        // => 售價 × (1 - 佣金%) = 總成本 + 運費 × 佣金%
+        // => 售價 = (總成本 + 運費 × 佣金%) / (1 - 佣金%)
+        const breakEvenPrice = (totalCost + shippingFee * feeRate) / (1 - feeRate);
+        // 賺 10% / 20% 的建議售價
+        const price10 = (totalCost * 1.1 + shippingFee * feeRate) / (1 - feeRate);
+        const price20 = (totalCost * 1.2 + shippingFee * feeRate) / (1 - feeRate);
+
+        const resultPanel = document.getElementById('promoResultPanel');
+
+        let html = `
+            <div class="result-box">
+                <div class="result-label">平台佣金扣除</div>
+                <div class="result-value val-red">¥${platformFeeAmount.toFixed(2)}</div>
+                <div class="result-desc">
+                    (售價 ¥${sellingPrice.toFixed(2)} + 運費 ¥${shippingFee.toFixed(2)}) × ${feePercent}%
+                    ${shippingFee > 0 ? '<br>其中運費佣金 ¥' + shippingFeeCost.toFixed(2) + ' 是你的隱性成本' : ''}
+                </div>
+            </div>
+            <div class="result-box">
+                <div class="result-label">實收金額</div>
+                <div class="result-value val-cyan">¥${netRevenue.toFixed(2)}</div>
+                <div class="result-desc">售價 ¥${sellingPrice.toFixed(2)} − 佣金 ¥${platformFeeAmount.toFixed(2)}</div>
+            </div>
+            <div class="result-box">
+                <div class="result-label">總成本</div>
+                <div class="result-value val-primary">¥${totalCost.toFixed(2)}</div>
+                <div class="result-desc">商品 ¥${cost.toFixed(2)}${otherCost > 0 ? ' + 其他 ¥' + otherCost.toFixed(2) : ''}</div>
+            </div>
+            <div class="result-box">
+                <div class="result-label">淨利潤</div>
+                <div class="result-value" style="color: ${isPositive ? 'var(--accent-green)' : 'var(--accent-pink)'};">
+                    ${isPositive ? '' : '-'}¥${Math.abs(profit).toFixed(2)}
+                </div>
+                <div class="result-desc">實收 − 總成本</div>
+            </div>
+            <div class="result-box">
+                <div class="result-label">利潤率</div>
+                <div class="result-value" style="color: ${isPositive ? 'var(--accent-green)' : 'var(--accent-pink)'};">
+                    ${profitRate === Infinity ? '∞' : profitRate.toFixed(2)}%
+                </div>
+                <div class="result-desc">淨利潤 ÷ 總成本 × 100%</div>
+            </div>
+        `;
+
+        // 盈虧判斷 Banner
+        if (isPositive) {
+            html += `
+                <div class="alert-banner alert-banner-success">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-size: 1.2rem; line-height: 1;">✅</span>
+                        <strong style="font-size: 0.9rem;">獲利！每件賺 ¥${profit.toFixed(2)}，利潤率 ${profitRate.toFixed(2)}%</strong>
+                    </div>
+                    <span style="font-size: 0.75rem; font-weight: 600;">保本售價 ¥${breakEvenPrice.toFixed(2)} | 賺10%需 ¥${price10.toFixed(2)} | 賺20%需 ¥${price20.toFixed(2)}</span>
+                </div>
+            `;
+        } else {
+            html += `
+                <div class="alert-banner alert-banner-danger">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-size: 1.2rem; line-height: 1;">⚠️</span>
+                        <strong style="font-size: 0.95rem;">虧損警告！每件虧 ¥${Math.abs(profit).toFixed(2)}</strong>
+                    </div>
+                    <span style="font-size: 0.75rem; font-weight: 600;">至少需賣 ¥${breakEvenPrice.toFixed(2)} 才保本 | 賺10%需 ¥${price10.toFixed(2)} | 賺20%需 ¥${price20.toFixed(2)}</span>
+                </div>
+            `;
+        }
+
+        resultPanel.innerHTML = html;
+        translateIfCN(resultPanel);
+    }
+
     // Single Product Manual Calculator logic
     function calculateManualPrice() {
         const resultPanel = document.getElementById('manualResultPanel');
@@ -2395,9 +2603,11 @@
 
         // 3. ⚔️ 競爭對手定價分析 (If competitor price is entered)
         if (!isNaN(competitorUSD) && competitorUSD > 0) {
+            const isCompBaoYou = document.getElementById('manualSellingPriceType').checked;
             const competitorRMB = competitorUSD * exchRate;
-            const competitorFeeRMB = competitorRMB * (platformFeeRate / 100);
-            const competitorNetRevenueRMB = competitorRMB - competitorFeeRMB;
+            const competitorGrossRMB = isCompBaoYou ? competitorRMB : (competitorRMB + shippingRMB);
+            const competitorFeeRMB = competitorGrossRMB * (platformFeeRate / 100);
+            const competitorNetRevenueRMB = competitorGrossRMB - competitorFeeRMB;
             const competitorProfitRMB = competitorNetRevenueRMB - totalCostRMB;
             const competitorProfitRate = (competitorProfitRMB / totalCostRMB) * 100;
             const isCompPositive = competitorProfitRMB >= 0;
@@ -2407,7 +2617,7 @@
                 <div style="grid-column: 1/-1; border-top: 1px dashed var(--glass-border); padding-top: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; background: rgba(201, 74, 71, 0.04); padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid rgba(201, 74, 71, 0.15); margin-top: 0.25rem;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-pink); display: flex; align-items: center; gap: 0.25rem;">
-                            ⚔️ 競爭對手定價分析:
+                            ⚔️ 競爭對手定價分析 (${isCompBaoYou ? '包郵' : '不含運，已加買家運費 ¥' + shippingRMB.toFixed(2)}):
                         </div>
                         <div style="display: flex; gap: 1.25rem; font-size: 0.82rem; flex-wrap: wrap; color: var(--text-main);">
                             <div>對手折後售價: <strong style="color: var(--primary);">$${competitorUSD.toFixed(2)} (¥${competitorRMB.toFixed(2)})</strong></div>
@@ -2610,8 +2820,9 @@
             // Competitor Analysis part
             const competitorUSD = (competitorPrices[itemKey] !== undefined) ? competitorPrices[itemKey] : saleUSD;
             const competitorRMB = competitorUSD * exchRate;
-            const competitorFeeRMB = competitorRMB * (platformFeeRateVal / 100);
-            const competitorNetRevenueRMB = competitorRMB - competitorFeeRMB;
+            const competitorGrossRMB = excludeShippingFee ? (competitorRMB + shippingRMB) : competitorRMB;
+            const competitorFeeRMB = competitorGrossRMB * (platformFeeRateVal / 100);
+            const competitorNetRevenueRMB = competitorGrossRMB - competitorFeeRMB;
             const competitorProfitRMB = competitorNetRevenueRMB - totalCostRMB;
             const competitorProfitRate = (competitorProfitRMB / totalCostRMB) * 100;
 
@@ -2843,8 +3054,9 @@
             } else {
                 const competitorPriceUSD = (competitorPrices[itemKey] !== undefined) ? competitorPrices[itemKey] : salePriceUSD;
                 const competitorPriceRMB = competitorPriceUSD * exchRate;
-                const competitorFeeRMB = competitorPriceRMB * (platformFeeRateVal / 100);
-                const competitorNetRevenueRMB = competitorPriceRMB - competitorFeeRMB;
+                const competitorGrossRMB = excludeShippingFee ? (competitorPriceRMB + shippingRMB) : competitorPriceRMB;
+                const competitorFeeRMB = competitorGrossRMB * (platformFeeRateVal / 100);
+                const competitorNetRevenueRMB = competitorGrossRMB - competitorFeeRMB;
                 const competitorProfitRMB = competitorNetRevenueRMB - totalCostRMB;
                 const competitorProfitRate = (competitorProfitRMB / totalCostRMB) * 100;
                 
@@ -3369,13 +3581,15 @@
                         } else {
                             const competitorPriceUSD = (competitorPrices[itemKey] !== undefined) ? competitorPrices[itemKey] : salePriceUSD;
                             const competitorPriceRMB = competitorPriceUSD * exchRate;
-                            const competitorFeeRMB = competitorPriceRMB * (platformFeeRateVal / 100);
-                            const competitorNetRevenueRMB = competitorPriceRMB - competitorFeeRMB;
+                            const competitorGrossRMB = excludeShippingFee ? (competitorPriceRMB + shippingRMB) : competitorPriceRMB;
+                            const competitorFeeRMB = competitorGrossRMB * (platformFeeRateVal / 100);
+                            const competitorNetRevenueRMB = competitorGrossRMB - competitorFeeRMB;
                             const competitorProfitRMB = competitorNetRevenueRMB - totalCostRMB;
                             const competitorProfitRate = (competitorProfitRMB / totalCostRMB) * 100;
 
-                            const yourFeeRMB = salePriceRMB * (platformFeeRateVal / 100);
-                            const yourNetRevenueRMB = salePriceRMB - yourFeeRMB;
+                            const yourGrossRMB = excludeShippingFee ? (salePriceRMB + shippingRMB) : salePriceRMB;
+                            const yourFeeRMB = yourGrossRMB * (platformFeeRateVal / 100);
+                            const yourNetRevenueRMB = yourGrossRMB - yourFeeRMB;
                             const yourProfitRMB = yourNetRevenueRMB - totalCostRMB;
                             const yourProfitRate = (yourProfitRMB / totalCostRMB) * 100;
 
