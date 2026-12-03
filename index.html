@@ -2413,21 +2413,21 @@
         const dppTaxRMB = physicalCostRMB * dppRate;
         const totalCostRMB = physicalCostRMB + dppTaxRMB;
 
-        // Suggested formulas
+        // Suggested formulas (AliExpress stacked discounts multiply: (1 - d1) * (1 - d2))
         const netPlatformFactor = 1 - Math.min(99, platformFeeRate) / 100;
         const displayedTotalCostRMB = totalCostRMB / netPlatformFactor;
-        const totalDiscount = Math.min(99, discount + extraDisc);
-        const netDiscountFactor = 1 - totalDiscount / 100;
+        const netDiscountFactor = Math.max(0.01, (1 - Math.min(99, discount) / 100) * (1 - Math.min(99, extraDisc) / 100));
+        const totalDiscount = parseFloat(((1 - netDiscountFactor) * 100).toFixed(1));
 
         let saleUSD = (totalCostRMB * (1 + targetMargin)) / (exchRate * netPlatformFactor);
-        let retailUSD = saleUSD / netDiscountFactor;
 
-        // Check Exclude Shipping toggle
+        // Check Exclude Shipping toggle (discount applies to item price only, not shipping)
         if (excludeShippingFee) {
             const shipUSD = shippingRMB / exchRate;
             saleUSD = Math.max(0.01, saleUSD - shipUSD);
-            retailUSD = Math.max(0.01, retailUSD - shipUSD);
         }
+
+        let retailUSD = saleUSD / netDiscountFactor;
 
         const saleRMB = saleUSD * exchRate;
         const retailRMB = retailUSD * exchRate;
@@ -2538,14 +2538,14 @@
         } else {
             // ==================== MODE 2: VIEW BY DESIRED PROFIT MARGIN ====================
             let saleUSD = (totalCostRMB * (1 + targetMargin)) / (exchRate * netPlatformFactor);
-            let retailUSD = saleUSD / netDiscountFactor;
 
-            // Check Exclude Shipping toggle
+            // Check Exclude Shipping toggle (discount applies to item price only, not shipping)
             if (excludeShippingFee) {
                 const shipUSD = shippingRMB / exchRate;
                 saleUSD = Math.max(0.01, saleUSD - shipUSD);
-                retailUSD = Math.max(0.01, retailUSD - shipUSD);
             }
+
+            let retailUSD = saleUSD / netDiscountFactor;
 
             const saleRMB = saleUSD * exchRate;
             const retailRMB = retailUSD * exchRate;
@@ -2560,7 +2560,8 @@
             const priceInput = document.getElementById('manualSellingPriceRMB');
             if (priceInput && document.activeElement !== priceInput) {
                 // Sync with the price required to get the target saleRMB payout under Mode 1 logic
-                const syncedPriceRMB = saleRMB * netPlatformFactor - shippingRMB;
+                const grossSaleRMB = excludeShippingFee ? (saleRMB + shippingRMB) : saleRMB;
+                const syncedPriceRMB = grossSaleRMB * netPlatformFactor - shippingRMB;
                 priceInput.value = Math.max(0, syncedPriceRMB).toFixed(2);
             }
 
@@ -2751,8 +2752,8 @@
 
             const netPlatformFactor = 1 - Math.min(99, platformFeeRateVal) / 100;
             const displayedTotalCostRMB = totalCostRMB / netPlatformFactor;
-            const totalDiscount = Math.min(99, activityDiscount + extraDisc);
-            const netDiscountFactor = 1 - totalDiscount / 100;
+            const netDiscountFactor = Math.max(0.01, (1 - Math.min(99, activityDiscount) / 100) * (1 - Math.min(99, extraDisc) / 100));
+            const totalDiscount = parseFloat(((1 - netDiscountFactor) * 100).toFixed(1));
 
             let saleUSD = 0;
             let retailUSD = 0;
@@ -2804,13 +2805,13 @@
             } else {
                 // Mode 2: 目標利潤模式
                 saleUSD = (totalCostRMB * (1 + margin)) / (exchRate * netPlatformFactor);
-                retailUSD = saleUSD / netDiscountFactor;
 
                 if (excludeShippingFee) {
                     const shipUSD = shippingRMB / exchRate;
                     saleUSD = Math.max(0.01, saleUSD - shipUSD);
-                    retailUSD = Math.max(0.01, retailUSD - shipUSD);
                 }
+
+                retailUSD = saleUSD / netDiscountFactor;
 
                 saleRMB = saleUSD * exchRate;
                 retailRMB = retailUSD * exchRate;
@@ -2920,8 +2921,8 @@
             const platformFeeRateVal = (override.platformFeeRate !== undefined) ? override.platformFeeRate : platformFeeRate;
             const netPlatformFactor = 1 - Math.min(99, platformFeeRateVal) / 100;
             const displayedTotalCostRMB = totalCostRMB / netPlatformFactor;
-            const totalDiscount = Math.min(99, activityDiscount + extraDisc);
-            const netDiscountFactor = 1 - totalDiscount / 100;
+            const netDiscountFactor = Math.max(0.01, (1 - Math.min(99, activityDiscount) / 100) * (1 - Math.min(99, extraDisc) / 100));
+            const totalDiscount = parseFloat(((1 - netDiscountFactor) * 100).toFixed(1));
 
             // Decide Mode 1 vs Mode 2 calculations
             let salePriceUSD = 0;
@@ -2990,14 +2991,14 @@
                 // Mode 2: 目標利潤模式
                 const margin = (override.margin !== undefined) ? override.margin : targetMargin;
                 salePriceUSD = (totalCostRMB * (1 + margin)) / (exchRate * netPlatformFactor);
-                retailPriceUSD = salePriceUSD / netDiscountFactor;
 
-                // Apply Exclude Shipping toggle
+                // Apply Exclude Shipping toggle (discount applies to item price only, not shipping)
                 if (excludeShippingFee) {
                     const shipUSD = shippingRMB / exchRate;
                     salePriceUSD = Math.max(0.01, salePriceUSD - shipUSD);
-                    retailPriceUSD = Math.max(0.01, retailPriceUSD - shipUSD);
                 }
+
+                retailPriceUSD = salePriceUSD / netDiscountFactor;
 
                 salePriceRMB = salePriceUSD * exchRate;
                 retailPriceRMB = retailPriceUSD * exchRate;
@@ -3493,8 +3494,8 @@
                         const platformFeeRateVal = (override.platformFeeRate !== undefined) ? override.platformFeeRate : platformFeeRate;
                         const netPlatformFactor = 1 - Math.min(99, platformFeeRateVal) / 100;
                         const displayedTotalCostRMB = totalCostRMB / netPlatformFactor;
-                        const totalDiscount = Math.min(99, activityDiscount + extraDisc);
-                        const netDiscountFactor = 1 - totalDiscount / 100;
+                        const netDiscountFactor = Math.max(0.01, (1 - Math.min(99, activityDiscount) / 100) * (1 - Math.min(99, extraDisc) / 100));
+                        const totalDiscount = parseFloat(((1 - netDiscountFactor) * 100).toFixed(1));
 
                         let salePriceUSD = 0;
                         let retailPriceUSD = 0;
@@ -3548,13 +3549,13 @@
                             // Mode 2: 目標利潤模式
                             const margin = (override.margin !== undefined) ? override.margin : targetMargin;
                             salePriceUSD = (totalCostRMB * (1 + margin)) / (exchRate * netPlatformFactor);
-                            retailPriceUSD = salePriceUSD / netDiscountFactor;
 
                             if (excludeShippingFee) {
                                 const shipUSD = shippingRMB / exchRate;
                                 salePriceUSD = Math.max(0.01, salePriceUSD - shipUSD);
-                                retailPriceUSD = Math.max(0.01, retailPriceUSD - shipUSD);
                             }
+
+                            retailPriceUSD = salePriceUSD / netDiscountFactor;
 
                             salePriceRMB = salePriceUSD * exchRate;
                             retailPriceRMB = retailPriceUSD * exchRate;
