@@ -1343,6 +1343,97 @@
             display: none;
         }
 
+        /* Button-based Module Switcher Dock */
+        .module-dock {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            background: #ffffff;
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 0.65rem 0.9rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .module-dock-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-right: 0.25rem;
+            white-space: nowrap;
+        }
+
+        .module-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+
+        .module-pill-btn:hover {
+            border-color: #94a3b8;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .module-pill-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+        }
+
+        .module-pill-btn.active[data-accent="green"] {
+            background: #059669;
+            border-color: #059669;
+            box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+        }
+
+        .module-pill-btn.active[data-accent="cyan"] {
+            background: #0891b2;
+            border-color: #0891b2;
+            box-shadow: 0 3px 10px rgba(8, 145, 178, 0.22);
+        }
+
+        .module-pill-btn.active[data-accent="pink"] {
+            background: #db2777;
+            border-color: #db2777;
+            box-shadow: 0 3px 10px rgba(219, 39, 119, 0.22);
+        }
+
+        .panel-hidden {
+            display: none !important;
+        }
+
+        .panel-close-btn {
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.22rem 0.6rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .panel-close-btn:hover {
+            background: #fee2e2;
+            border-color: #fecaca;
+            color: #dc2626;
+        }
+
         /* Refined Inputs, Result Boxes & Buttons */
         .input-control {
             background: var(--input-bg);
@@ -1473,62 +1564,20 @@
         </p>
     </div>
 
-    <!-- 🎯 活動計價快算工具 -->
-    <div class="glass-card theme-card-promo collapsible-card" id="sec-promo" style="position: relative; z-index: 55;">
-        <div class="collapsible-header" onclick="toggleSection('sec-promo')">
-            <div class="collapsible-title-wrap">
-                <h2 class="collapsible-title" style="color: #d97706;">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:19px; height:19px; stroke:#d97706;">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                    </svg>
-                    🎯 活動計價快算工具
-                </h2>
-                <span class="collapsible-badge">輸入成本與售價，即時判斷盈虧</span>
-            </div>
-            <span class="collapsible-chevron">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                </svg>
-            </span>
-        </div>
-        <div class="collapsible-body">
-            <div class="promo-calc-grid">
-                <!-- 1. 商品成本 -->
-                <div class="input-group">
-                    <label class="promo-label">商品成本 (RMB)</label>
-                    <input type="number" id="promoCost" class="input-control" value="100" step="1" min="0" oninput="calculatePromoPrice()">
-                </div>
-                <!-- 2. 活動售價 -->
-                <div class="input-group">
-                    <label class="promo-label">活動售價 (RMB)</label>
-                    <input type="number" id="promoSellingPrice" class="input-control" value="200" step="1" min="0" oninput="calculatePromoPrice()">
-                </div>
-                <!-- 3. 平台佣金 -->
-                <div class="input-group">
-                    <label class="promo-label">平台佣金 (%)</label>
-                    <input type="number" id="promoPlatformFee" class="input-control" value="12" step="0.1" min="0" max="99" oninput="calculatePromoPrice()">
-                </div>
-                <!-- 4. 標準運費 (買家付，但平台抽佣含運費) -->
-                <div class="input-group">
-                    <label class="promo-label">標準運費 (RMB) <span class="promo-label-sub">買家付</span></label>
-                    <input type="number" id="promoShippingFee" class="input-control" value="0" step="0.1" min="0" placeholder="查無憂標準" oninput="calculatePromoPrice()">
-                </div>
-                <!-- 5. 其他成本 -->
-                <div class="input-group">
-                    <label class="promo-label">其他成本 (RMB) <span class="promo-label-sub">選填</span></label>
-                    <input type="number" id="promoOtherCost" class="input-control" value="0" step="0.1" min="0" oninput="calculatePromoPrice()">
-                </div>
-            </div>
-            <!-- Results Panel -->
-            <div id="promoResultPanel" class="promo-result-card">
-                <!-- Rendered dynamically by calculatePromoPrice() -->
-            </div>
-        </div>
+    <!-- Button-based Module Switcher Dock -->
+    <div class="module-dock" id="moduleDock">
+        <span class="module-dock-label">功能開關：</span>
+        <button class="module-pill-btn active" id="btn-sec-manual" data-accent="green" onclick="toggleModule('sec-manual')">📊 單件快速試算</button>
+        <button class="module-pill-btn active" id="btn-sec-table" data-accent="primary" onclick="toggleModule('sec-table')">📋 批量商品報表</button>
+        <button class="module-pill-btn" id="btn-sec-global" data-accent="cyan" onclick="toggleModule('sec-global')">⚙️ 全球核心參數</button>
+        <button class="module-pill-btn" id="btn-sec-currency" data-accent="pink" onclick="toggleModule('sec-currency')">💱 匯率換算</button>
+        <button class="module-pill-btn" id="btn-sec-formula" data-accent="primary" onclick="toggleModule('sec-formula')">📐 定價公式</button>
+        <button class="module-pill-btn" id="btn-sec-upload" data-accent="cyan" onclick="toggleModule('sec-upload')">📁 匯入 Excel</button>
     </div>
 
-    <!-- Live Currency Converter Widget (Default Collapsed) -->
-    <div class="glass-card theme-card-coral collapsible-card collapsed" id="sec-currency">
-        <div class="collapsible-header" onclick="toggleSection('sec-currency')">
+    <!-- Live Currency Converter Widget (Button Controlled, Default Hidden) -->
+    <div class="glass-card theme-card-coral collapsible-card panel-hidden" id="sec-currency">
+        <div class="collapsible-header" onclick="toggleModule('sec-currency')">
             <div class="collapsible-title-wrap">
                 <h3 class="collapsible-title" style="color: #db2777;">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px; height:18px; stroke:#db2777;">
@@ -1538,11 +1587,7 @@
                 </h3>
                 <span class="collapsible-badge">連動全域匯率</span>
             </div>
-            <span class="collapsible-chevron">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                </svg>
-            </span>
+            <span class="panel-close-btn">收合 ✕</span>
         </div>
         <div class="collapsible-body">
             <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding-top: 0.5rem;">
@@ -1561,7 +1606,7 @@
 
     <!-- Single Product Manual Calculator -->
     <div class="glass-card theme-card-green collapsible-card" id="sec-manual" style="position: relative; z-index: 50;">
-        <div class="collapsible-header" onclick="toggleSection('sec-manual')">
+        <div class="collapsible-header" onclick="toggleModule('sec-manual')">
             <div class="collapsible-title-wrap">
                 <h2 class="collapsible-title" style="color: var(--accent-green);">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:19px; height:19px; stroke:var(--accent-green);">
@@ -1571,11 +1616,7 @@
                 </h2>
                 <span class="collapsible-badge">無須匯入 Excel 即可使用</span>
             </div>
-            <span class="collapsible-chevron">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                </svg>
-            </span>
+            <span class="panel-close-btn">收合 ✕</span>
         </div>
         <div class="collapsible-body">
             <!-- 試算模式分頁 (售價在前，利潤率在後) -->
@@ -1656,9 +1697,9 @@
         </div>
     </div>
 
-    <!-- Pricing Formula Display Card (Default Collapsed) -->
-    <div class="glass-card theme-card-primary collapsible-card collapsed" id="sec-formula">
-        <div class="collapsible-header" onclick="toggleSection('sec-formula')">
+    <!-- Pricing Formula Display Card (Button Controlled, Default Hidden) -->
+    <div class="glass-card theme-card-primary collapsible-card panel-hidden" id="sec-formula">
+        <div class="collapsible-header" onclick="toggleModule('sec-formula')">
             <div class="collapsible-title-wrap">
                 <h3 class="collapsible-title" style="color: var(--primary);">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px; height:18px; stroke:var(--primary);">
@@ -1666,13 +1707,8 @@
                     </svg>
                     📐 速賣通官方標準定價公式說明
                 </h3>
-                <span class="collapsible-badge">點擊查看詳細公式</span>
             </div>
-            <span class="collapsible-chevron">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                </svg>
-            </span>
+            <span class="panel-close-btn">收合 ✕</span>
         </div>
         <div class="collapsible-body">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; font-size: 0.82rem; line-height: 1.55; padding-top: 0.65rem;">
@@ -1695,9 +1731,9 @@
         </div>
     </div>
 
-    <!-- File Drop Zones (Collapsible) -->
-    <div class="glass-card theme-card-cyan collapsible-card collapsed" id="sec-upload">
-        <div class="collapsible-header" onclick="toggleSection('sec-upload')">
+    <!-- File Drop Zones (Button Controlled, Default Hidden) -->
+    <div class="glass-card theme-card-cyan collapsible-card panel-hidden" id="sec-upload">
+        <div class="collapsible-header" onclick="toggleModule('sec-upload')">
             <div class="collapsible-title-wrap">
                 <h3 class="collapsible-title" style="color: var(--accent-cyan);">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px; height:18px; stroke:var(--accent-cyan);">
@@ -1707,11 +1743,7 @@
                 </h3>
                 <span class="collapsible-badge" id="uploadStatusBadge">自動載入中...</span>
             </div>
-            <span class="collapsible-chevron">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                </svg>
-            </span>
+            <span class="panel-close-btn">收合 ✕</span>
         </div>
         <div class="collapsible-body" style="padding-top: 0.75rem;">
             <div class="upload-section">
@@ -1742,9 +1774,9 @@
 
     <!-- Main Dashboard - Visible after files loaded -->
     <div class="dashboard-content" id="dashboard">
-        <!-- Global Parameter Settings Card (Collapsible) -->
-        <div class="glass-card theme-card-cyan collapsible-card" id="sec-global" style="position: relative; z-index: 30;">
-            <div class="collapsible-header" onclick="toggleSection('sec-global')">
+        <!-- Global Parameter Settings Card (Button Controlled, Default Hidden) -->
+        <div class="glass-card theme-card-cyan collapsible-card panel-hidden" id="sec-global" style="position: relative; z-index: 30;">
+            <div class="collapsible-header" onclick="toggleModule('sec-global')">
                 <div class="collapsible-title-wrap">
                     <h2 class="collapsible-title" style="color: var(--accent-cyan);">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:19px; height:19px; stroke:var(--accent-cyan);">
@@ -1754,11 +1786,7 @@
                     </h2>
                     <span class="collapsible-badge">國家・重量・費率・匯率・折扣</span>
                 </div>
-                <span class="collapsible-chevron">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </span>
+                <span class="panel-close-btn">收合 ✕</span>
             </div>
             <div class="collapsible-body" style="padding-top: 0.75rem;">
                 <div class="config-grid">
@@ -1868,9 +1896,9 @@
             </div>
         </div>
 
-        <!-- Product Table & Batch Workspace (Collapsible) -->
+        <!-- Product Table & Batch Workspace (Button Controlled) -->
         <div class="glass-card theme-card-primary collapsible-card" id="sec-table" style="position: relative; z-index: 15;">
-            <div class="collapsible-header" onclick="toggleSection('sec-table')">
+            <div class="collapsible-header" onclick="toggleModule('sec-table')">
                 <div class="collapsible-title-wrap">
                     <h2 class="collapsible-title" style="color: var(--primary);">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:19px; height:19px; stroke:var(--primary);">
@@ -1878,13 +1906,9 @@
                         </svg>
                         📋 批量商品定價與對手分析表
                     </h2>
-                    <span class="collapsible-badge">Xhorse 2026-10-22 最新價格表</span>
+                    <span class="collapsible-badge">Xhorse &amp; Autel 2026-10-22 最新價格表</span>
                 </div>
-                <span class="collapsible-chevron">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </span>
+                <span class="panel-close-btn">收合 ✕</span>
             </div>
             <div class="collapsible-body" style="padding-top: 0.75rem;">
                 <!-- View Mode Toggle -->
@@ -2127,7 +2151,6 @@
         setupDropdownTrigger();
         setupManualDropdownTrigger();
         calculateManualPrice(); // Compute manual calculator default state
-        calculatePromoPrice(); // Compute promo pricing calculator default state
         autoLoadExcelFiles();
         fetchRealTimeExchangeRate();
     });
@@ -4184,18 +4207,36 @@
         }
     }
 
-    // Collapsible sections management (with localStorage persistence)
-    function toggleSection(secId) {
+    // Button-based module visibility switcher (with localStorage persistence)
+    const ALL_MODULES = ['sec-manual', 'sec-table', 'sec-global', 'sec-currency', 'sec-formula', 'sec-upload'];
+
+    function syncModuleButton(secId) {
+        const el = document.getElementById(secId);
+        const btn = document.getElementById('btn-' + secId);
+        if (!el || !btn) return;
+        const isVisible = !el.classList.contains('panel-hidden');
+        btn.classList.toggle('active', isVisible);
+    }
+
+    function toggleModule(secId) {
         const el = document.getElementById(secId);
         if (!el) return;
-        el.classList.toggle('collapsed');
+        el.classList.toggle('panel-hidden');
+        syncModuleButton(secId);
         saveSectionStates();
     }
 
+    function toggleSection(secId) {
+        toggleModule(secId);
+    }
+
     function setAllSections(expand) {
-        document.querySelectorAll('.collapsible-card').forEach(el => {
-            if (expand) el.classList.remove('collapsed');
-            else el.classList.add('collapsed');
+        ALL_MODULES.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (expand) el.classList.remove('panel-hidden');
+            else el.classList.add('panel-hidden');
+            syncModuleButton(id);
         });
         saveSectionStates();
     }
@@ -4203,24 +4244,29 @@
     function saveSectionStates() {
         try {
             const states = {};
-            document.querySelectorAll('.collapsible-card').forEach(el => {
-                if (el.id) states[el.id] = el.classList.contains('collapsed');
+            ALL_MODULES.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) states[id] = el.classList.contains('panel-hidden');
             });
-            localStorage.setItem('ae_calc_sections_v1', JSON.stringify(states));
+            localStorage.setItem('ae_calc_modules_v2', JSON.stringify(states));
         } catch (e) {}
     }
 
     function restoreSectionStates() {
         try {
-            const raw = localStorage.getItem('ae_calc_sections_v1');
-            if (!raw) return;
+            const raw = localStorage.getItem('ae_calc_modules_v2');
+            if (!raw) {
+                ALL_MODULES.forEach(syncModuleButton);
+                return;
+            }
             const states = JSON.parse(raw);
-            Object.entries(states).forEach(([id, isCollapsed]) => {
+            ALL_MODULES.forEach(id => {
                 const el = document.getElementById(id);
-                if (el) {
-                    if (isCollapsed) el.classList.add('collapsed');
-                    else el.classList.remove('collapsed');
+                if (el && typeof states[id] === 'boolean') {
+                    if (states[id]) el.classList.add('panel-hidden');
+                    else el.classList.remove('panel-hidden');
                 }
+                syncModuleButton(id);
             });
         } catch (e) {}
     }
