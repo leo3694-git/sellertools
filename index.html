@@ -1517,11 +1517,318 @@
         }
 
         @media (max-width: 768px) {
-            body { padding: 0.85rem 0.65rem 2rem; }
-            header.app-hero { padding: 1.15rem 1.1rem; }
-            header.app-hero h1 { font-size: 1.28rem; }
+            body { padding: 0 0.65rem 2rem; }
             .collapsible-header { padding: 0.85rem 1rem; }
             .collapsible-body { padding: 0.15rem 1rem 1rem; }
+        }
+
+        /* =========================================================
+           PRO WORKSPACE UI/UX: STICKY TOPBAR + 2 FOCUSED PAGES
+           ========================================================= */
+        body {
+            padding: 0 0 3rem !important;
+        }
+
+        .container {
+            max-width: 1460px;
+            margin: 0 auto;
+            padding: 1.1rem 1.25rem 0;
+        }
+
+        /* Sticky Top Utility & Navigation Bar */
+        .sticky-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14);
+            padding: 0.65rem 1.25rem;
+        }
+
+        .sticky-topbar-inner {
+            max-width: 1460px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .topbar-brand {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .page-switcher {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .page-switch-btn {
+            background: transparent;
+            color: rgba(226, 232, 240, 0.85);
+            border: none;
+            border-radius: 8px;
+            padding: 0.4rem 0.95rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .page-switch-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .page-switch-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+        }
+
+        /* Pinned Live Currency Converter inside Sticky Topbar */
+        .topbar-converter {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 0.3rem 0.65rem;
+            flex-wrap: nowrap;
+        }
+
+        .topbar-conv-field {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .topbar-conv-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #93c5fd;
+            letter-spacing: 0.4px;
+        }
+
+        .topbar-conv-input {
+            width: 86px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.28rem 0.48rem;
+            font-variant-numeric: tabular-nums;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .topbar-conv-input::placeholder {
+            color: rgba(148, 163, 184, 0.7);
+            font-weight: 400;
+        }
+
+        .topbar-conv-input:focus {
+            outline: none;
+            border-color: #60a5fa;
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .topbar-conv-arrow {
+            color: #f472b6;
+            font-weight: 700;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        .topbar-rate-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.32rem;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: #a7f3d0;
+            padding-left: 0.45rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .topbar-icon-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            padding: 0.36rem 0.7rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .topbar-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .sticky-topbar .lang-switch {
+            position: static !important;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 8px;
+            padding: 2px;
+            display: inline-flex;
+            gap: 2px;
+        }
+
+        .sticky-topbar .lang-btn {
+            background: transparent;
+            color: rgba(226, 232, 240, 0.8);
+            border: none;
+            border-radius: 6px;
+            padding: 0.26rem 0.55rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sticky-topbar .lang-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        /* Focused Page Views */
+        .app-page {
+            display: none;
+        }
+
+        .app-page.active-page {
+            display: block;
+            animation: fadeInPage 0.18s ease;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Unified Catalog Workspace (Global Params + Cost Table bound together) */
+        .catalog-workspace-card {
+            background: #ffffff;
+            border: 1px solid var(--glass-border);
+            border-top: 3px solid #2563eb;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+            overflow: visible;
+        }
+
+        .catalog-params-bar {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            border-radius: 13px 13px 0 0;
+            padding: 0.9rem 1.35rem 1.1rem;
+        }
+
+        .catalog-params-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .catalog-params-bar.params-collapsed {
+            padding-bottom: 0.85rem;
+        }
+
+        .catalog-params-bar.params-collapsed .catalog-params-body {
+            display: none;
+        }
+
+        .catalog-params-toggle-btn {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #0891b2;
+            background: #ecfeff;
+            border: 1px solid #a5f3fc;
+            border-radius: 999px;
+            padding: 0.24rem 0.75rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .catalog-params-toggle-btn:hover {
+            background: #cffafe;
+        }
+
+        .catalog-table-section {
+            padding: 1.15rem 1.35rem 1.35rem;
+        }
+
+        /* Formula Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 720px;
+            width: 100%;
+            padding: 1.4rem 1.6rem;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+            border: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 960px) {
+            .sticky-topbar { padding: 0.6rem 0.85rem; }
+            .topbar-converter { width: 100%; justify-content: space-between; }
+            .topbar-conv-input { width: 76px; }
         }
     </style>
 </head>
@@ -1531,98 +1838,68 @@
     <h2>釋放滑鼠以匯入 Excel 檔案</h2>
 </div>
 
-<div class="container">
-    <header class="app-hero">
-        <div>
-            <h1>⚡ 速賣通跨境定價與運費計算系統</h1>
-            <p>AliExpress Standard Shipping（無憂標準）多國運費試算・折上折精準定價・Xhorse/Autel 批量報表</p>
+<!-- Sticky Top Utility & Navigation Bar (Always Pinned) -->
+<nav class="sticky-topbar">
+    <div class="sticky-topbar-inner">
+        <div class="topbar-left">
+            <div class="topbar-brand">⚡ 速賣通定價工作台</div>
+            <div class="page-switcher">
+                <button id="navPageManual" class="page-switch-btn active" onclick="switchMainPage('manual')">📊 單件快速試算</button>
+                <button id="navPageCatalog" class="page-switch-btn" onclick="switchMainPage('catalog')">📋 商品成本表</button>
+            </div>
         </div>
-        <div class="hero-actions">
-            <span class="live-rate-pill" id="liveRateBadge" title="每日自動同步即時匯率">
+
+        <!-- Always-Pinned Live Currency Converter -->
+        <div class="topbar-converter" title="即時美金與人民幣雙向換算（自動連動今日匯率）">
+            <div class="topbar-conv-field">
+                <span class="topbar-conv-tag">USD</span>
+                <input type="number" id="quickUSD" class="topbar-conv-input" placeholder="美金" step="0.01" oninput="convertCurrency('usd')">
+            </div>
+            <span class="topbar-conv-arrow">⇄</span>
+            <div class="topbar-conv-field">
+                <span class="topbar-conv-tag">RMB</span>
+                <input type="number" id="quickRMB" class="topbar-conv-input" placeholder="人民幣" step="0.01" oninput="convertCurrency('rmb')">
+            </div>
+            <span class="topbar-rate-chip" id="liveRateBadge">
                 <span class="live-rate-dot"></span>
-                <span id="liveRateText">匯率載入中...</span>
+                <span id="liveRateText">匯率同步中...</span>
             </span>
-            <button class="hero-ctrl-btn" onclick="setAllSections(true)">全部展開</button>
-            <button class="hero-ctrl-btn" onclick="setAllSections(false)">全部收合</button>
+        </div>
+
+        <div class="topbar-right">
+            <button class="topbar-icon-btn" onclick="toggleFormulaModal(true)">? 公式說明</button>
             <div class="lang-switch">
                 <button id="langTwBtn" class="lang-btn active" onclick="switchLanguage('tw')">繁體</button>
                 <button id="langCnBtn" class="lang-btn" onclick="switchLanguage('cn')">简体</button>
             </div>
         </div>
-    </header>
+    </div>
+</nav>
 
+<div class="container">
     <!-- CORS Security Warning Alert Banner (Visible only under file:/// protocol when autoload fails) -->
-    <div id="corsAlert" class="glass-card" style="display: none; padding: 1.25rem 1.5rem; margin-bottom: 1rem; border-color: rgba(245, 158, 11, 0.45); background: #fffbeb;">
-        <h3 style="font-size: 0.95rem; font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; color: #b45309; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width: 18px; height: 18px; stroke: #d97706;">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-            瀏覽器本地開啟安全性提示 (CORS 跨域限制)
-        </h3>
-        <p style="font-size: 0.86rem; line-height: 1.6; color: #78350f;">
-            💡 偵測到您目前是直接雙擊開啟網頁。請<strong>雙擊執行資料夾中的『啟動價格計算器.bat』</strong>，或直接將下方「匯入 Excel 報表」展開後拖入檔案即可。
+    <div id="corsAlert" class="glass-card" style="display: none; padding: 1rem 1.35rem; margin-bottom: 1rem; border-color: rgba(245, 158, 11, 0.45); background: #fffbeb;">
+        <h3 style="font-size: 0.9rem; font-family: 'Outfit', sans-serif; color: #b45309; margin-bottom: 0.35rem;">⚠️ 瀏覽器本地開啟安全性提示 (CORS 跨域限制)</h3>
+        <p style="font-size: 0.84rem; line-height: 1.55; color: #78350f;">
+            💡 請透過 GitHub Pages 開啟，或雙擊本機『啟動價格計算器.bat』，亦可直接將 Excel 拖放至視窗任意處載入。
         </p>
     </div>
 
-    <!-- Button-based Module Switcher Dock -->
-    <div class="module-dock" id="moduleDock">
-        <span class="module-dock-label">功能開關：</span>
-        <button class="module-pill-btn active" id="btn-sec-manual" data-accent="green" onclick="toggleModule('sec-manual')">📊 單件快速試算</button>
-        <button class="module-pill-btn active" id="btn-sec-table" data-accent="primary" onclick="toggleModule('sec-table')">📋 批量商品報表</button>
-        <button class="module-pill-btn" id="btn-sec-global" data-accent="cyan" onclick="toggleModule('sec-global')">⚙️ 全球核心參數</button>
-        <button class="module-pill-btn" id="btn-sec-currency" data-accent="pink" onclick="toggleModule('sec-currency')">💱 匯率換算</button>
-        <button class="module-pill-btn" id="btn-sec-formula" data-accent="primary" onclick="toggleModule('sec-formula')">📐 定價公式</button>
-        <button class="module-pill-btn" id="btn-sec-upload" data-accent="cyan" onclick="toggleModule('sec-upload')">📁 匯入 Excel</button>
-    </div>
-
-    <!-- Live Currency Converter Widget (Button Controlled, Default Hidden) -->
-    <div class="glass-card theme-card-coral collapsible-card panel-hidden" id="sec-currency">
-        <div class="collapsible-header" onclick="toggleModule('sec-currency')">
-            <div class="collapsible-title-wrap">
-                <h3 class="collapsible-title" style="color: #db2777;">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px; height:18px; stroke:#db2777;">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-                    </svg>
-                    💱 即時美金與人民幣雙向換算工具
-                </h3>
-                <span class="collapsible-badge">連動全域匯率</span>
-            </div>
-            <span class="panel-close-btn">收合 ✕</span>
-        </div>
-        <div class="collapsible-body">
-            <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding-top: 0.5rem;">
-                <div style="display: flex; align-items: center; gap: 0.5rem; flex: 1; min-width: 200px;">
-                    <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); white-space: nowrap;">美金 (USD)</span>
-                    <input type="number" id="quickUSD" class="input-control" placeholder="輸入美金金額" step="0.01" oninput="convertCurrency('usd')">
+    <!-- ==================== PAGE 1: 單件快速試算 ==================== -->
+    <section id="page-manual" class="app-page active-page">
+        <div class="glass-card theme-card-green" id="sec-manual" style="position: relative; z-index: 50; padding: 1.35rem 1.5rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--glass-border);">
+                <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+                    <h2 style="font-size:1.12rem; font-family:'Outfit','Noto Sans TC',sans-serif; font-weight:700; margin:0; display:flex; align-items:center; gap:0.45rem; color: var(--accent-green);">
+                        📊 單件商品快速試算
+                    </h2>
+                    <span class="collapsible-badge">無憂標準運費・折上折・對手利潤反推</span>
                 </div>
-                <div style="font-size: 1.25rem; color: #db2777; font-weight: 700; user-select: none;">⇄</div>
-                <div style="display: flex; align-items: center; gap: 0.5rem; flex: 1; min-width: 200px;">
-                    <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); white-space: nowrap;">人民幣 (RMB)</span>
-                    <input type="number" id="quickRMB" class="input-control" placeholder="輸入人民幣金額" step="0.01" oninput="convertCurrency('rmb')">
+                <!-- 試算模式分頁 -->
+                <div style="display: flex; gap: 0.35rem; background: #f1f5f9; border: 1px solid var(--glass-border); padding: 3px; border-radius: 999px;">
+                    <button id="manualModePriceBtn" class="tab-btn active" onclick="setManualCalcMode('price')" style="border: none; border-radius: 999px;">💰 依自訂售價算利潤</button>
+                    <button id="manualModeMarginBtn" class="tab-btn" onclick="setManualCalcMode('margin')" style="border: none; border-radius: 999px;">📈 依目標利潤算售價</button>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Single Product Manual Calculator -->
-    <div class="glass-card theme-card-green collapsible-card" id="sec-manual" style="position: relative; z-index: 50;">
-        <div class="collapsible-header" onclick="toggleModule('sec-manual')">
-            <div class="collapsible-title-wrap">
-                <h2 class="collapsible-title" style="color: var(--accent-green);">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:19px; height:19px; stroke:var(--accent-green);">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                    </svg>
-                    📊 單件商品手動快速試算區
-                </h2>
-                <span class="collapsible-badge">無須匯入 Excel 即可使用</span>
-            </div>
-            <span class="panel-close-btn">收合 ✕</span>
-        </div>
-        <div class="collapsible-body">
-            <!-- 試算模式分頁 (售價在前，利潤率在後) -->
-            <div style="display: flex; gap: 0.5rem; margin: 0.6rem 0 1.15rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.65rem; flex-wrap: wrap;">
-                <button id="manualModePriceBtn" class="tab-btn active" onclick="setManualCalcMode('price')" style="border: none; border-radius: 20px;">💰 依自訂售價換算實際利潤</button>
-                <button id="manualModeMarginBtn" class="tab-btn" onclick="setManualCalcMode('margin')" style="border: none; border-radius: 20px;">📈 依目標利潤率推算建議售價</button>
             </div>
 
             <div class="manual-calc-grid">
@@ -1695,294 +1972,251 @@
                 <!-- Renders dynamically -->
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Pricing Formula Display Card (Button Controlled, Default Hidden) -->
-    <div class="glass-card theme-card-primary collapsible-card panel-hidden" id="sec-formula">
-        <div class="collapsible-header" onclick="toggleModule('sec-formula')">
-            <div class="collapsible-title-wrap">
-                <h3 class="collapsible-title" style="color: var(--primary);">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px; height:18px; stroke:var(--primary);">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                    </svg>
-                    📐 速賣通官方標準定價公式說明
-                </h3>
+    <!-- Hidden File Drop Zones (kept silently for drag-and-drop & auto-load compatibility) -->
+    <div style="display: none;" aria-hidden="true">
+        <div class="upload-section">
+            <div class="drop-zone" id="shippingDropZone">
+                <h3 id="shipTitle"></h3>
+                <div class="file-info" id="shippingFileInfo"></div>
+                <input type="file" id="shippingFileInput" accept=".xlsx, .xls">
             </div>
-            <span class="panel-close-btn">收合 ✕</span>
-        </div>
-        <div class="collapsible-body">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; font-size: 0.82rem; line-height: 1.55; padding-top: 0.65rem;">
-                <div style="border-left: 3px solid var(--accent-green); padding-left: 0.85rem;">
-                    <strong style="color: var(--accent-green);">1. 買家實付【特價 (USD)】</strong>：涵蓋全部成本，保證您的目標實際利潤率
-                    <div style="font-family: 'Outfit', monospace; font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-top: 0.25rem;">
-                        特價 (USD) = 總成本 × (1 + 實際利潤%) ÷ 匯率（不含運再扣運費）
-                    </div>
-                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">
-                        * 總成本 (含平台手續) = (進貨價 + 國內運費 + 無憂標準運費 + 海關報關費) ÷ (1 - 平台費率%)
-                    </div>
-                </div>
-                <div style="border-left: 3px solid var(--accent-pink); padding-left: 0.85rem;">
-                    <strong style="color: var(--accent-pink);">2. 促銷刊登【零售價 (USD)】</strong>：折上折連乘逆推，折扣僅打在商品價上
-                    <div style="font-family: 'Outfit', monospace; font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-top: 0.25rem;">
-                        零售價 (USD) = 商品折後價 (USD) ÷ [ (1 - 活動折扣%) × (1 - 額外折扣%) ]
-                    </div>
-                </div>
+            <div class="drop-zone" id="productsDropZone">
+                <h3 id="prodTitle"></h3>
+                <div class="file-info" id="productsFileInfo"></div>
+                <input type="file" id="productsFileInput" accept=".xlsx, .xls">
             </div>
         </div>
     </div>
 
-    <!-- File Drop Zones (Button Controlled, Default Hidden) -->
-    <div class="glass-card theme-card-cyan collapsible-card panel-hidden" id="sec-upload">
-        <div class="collapsible-header" onclick="toggleModule('sec-upload')">
-            <div class="collapsible-title-wrap">
-                <h3 class="collapsible-title" style="color: var(--accent-cyan);">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:18px; height:18px; stroke:var(--accent-cyan);">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                    </svg>
-                    📁 匯入 / 更新 Excel 報表
-                </h3>
-                <span class="collapsible-badge" id="uploadStatusBadge">自動載入中...</span>
-            </div>
-            <span class="panel-close-btn">收合 ✕</span>
-        </div>
-        <div class="collapsible-body" style="padding-top: 0.75rem;">
-            <div class="upload-section">
-                <!-- Shipping Database -->
-                <div class="drop-zone" id="shippingDropZone">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    <h3 id="shipTitle">1. 匯入「無憂標準.xlsx」</h3>
-                    <p>點擊選取或拖入 AliExpress 官方國家運費報價單</p>
-                    <div class="file-info" id="shippingFileInfo">已讀取 250+ 國家運費資料</div>
-                    <input type="file" id="shippingFileInput" style="display:none" accept=".xlsx, .xls">
+    <!-- ==================== PAGE 2: 商品成本表 (與全球核心參數整合於同一頁) ==================== -->
+    <section id="page-catalog" class="app-page">
+        <div class="dashboard-content" id="dashboard">
+            <div class="catalog-workspace-card">
+                <!-- Bound Global Core Parameters Bar -->
+                <div class="catalog-params-bar" id="catalogParamsBar" style="position: relative; z-index: 30;">
+                    <div class="catalog-params-header" onclick="toggleCatalogParams()">
+                        <div class="collapsible-title-wrap">
+                            <h2 class="collapsible-title" style="color: var(--accent-cyan); font-size: 0.98rem;">
+                                ⚙️ 全球核心參數
+                            </h2>
+                            <span class="collapsible-badge">與下方商品成本表即時連動</span>
+                        </div>
+                        <button type="button" class="catalog-params-toggle-btn" id="catalogParamsToggleBtn">收合參數 ▲</button>
+                    </div>
+                    <div class="catalog-params-body" style="padding-top: 0.85rem;">
+                        <div class="config-grid">
+                            <!-- Advanced Multi-Select Country Selector -->
+                            <div class="input-group">
+                                <label>目的地國家/地區</label>
+                                <div class="custom-dropdown" id="countryDropdownContainer">
+                                    <div class="dropdown-trigger" id="countryDropdownTrigger">
+                                        <span>選擇國家...</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </div>
+                                    <div class="dropdown-menu" id="countryDropdownMenu" style="display: none;">
+                                        <div class="dropdown-search-container">
+                                            <input type="text" id="countrySearch" placeholder="搜尋國家 (中文/英文)..." oninput="handleCountrySearch(this.value)">
+                                        </div>
+                                        <div class="dropdown-actions">
+                                            <button class="dropdown-action-btn" onclick="toggleAllCountriesSelect(true)">全選</button>
+                                            <button class="dropdown-action-btn" onclick="toggleAllCountriesSelect(false)">全清</button>
+                                            <button class="dropdown-action-btn" onclick="selectDefaultPopularCountries()">預設熱門</button>
+                                        </div>
+                                        <div class="dropdown-items" id="countryDropdownItems">
+                                            <!-- Populated dynamically -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Goods Type -->
+                            <div class="input-group">
+                                <label>物流貨物類型</label>
+                                <div class="toggle-group">
+                                    <button class="toggle-btn active" id="typeGeneral" onclick="setCargoType(false)">普貨 (小包)</button>
+                                    <button class="toggle-btn" id="typeSpecial" onclick="setCargoType(true)">非普貨 (含電)</button>
+                                </div>
+                            </div>
+
+                            <!-- Default Weight (kg) -->
+                            <div class="input-group">
+                                <label>商品預設重量 (KG)</label>
+                                <input type="number" class="input-control" id="defaultWeight" value="0.04" step="0.01" min="0.001" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- Domestic Shipping (RMB) -->
+                            <div class="input-group">
+                                <label>預設國內運費 (RMB)</label>
+                                <input type="number" class="input-control" id="domesticShipping" value="0" step="0.1" min="0" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- Customs Declaration Fee (RMB) -->
+                            <div class="input-group">
+                                <label>預設海關報關費 (RMB)</label>
+                                <input type="number" class="input-control" id="customsFee" value="0" step="0.1" min="0" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- Platform Fee Rate (%) -->
+                            <div class="input-group">
+                                <label>預設平台費率 (%)</label>
+                                <input type="number" class="input-control" id="platformFeeRate" value="10" step="0.1" min="0" max="99" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- Default Activity Campaign Discount (%) -->
+                            <div class="input-group">
+                                <label>預設活動折扣 (%)</label>
+                                <input type="number" class="input-control" id="defaultActivityDiscount" value="0" step="1" min="0" max="100" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- Shipping Extra Discount (%) -->
+                            <div class="input-group">
+                                <label>無憂額外折扣 (%) (選填)</label>
+                                <input type="number" class="input-control" id="extraDiscount" value="0" step="1" min="0" max="100" placeholder="例如: 5" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- Target Profit Margin (%) -->
+                            <div class="input-group">
+                                <label>預設實際利潤 (%)</label>
+                                <input type="number" class="input-control" id="targetMargin" value="20" step="1" min="-99" max="99" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- USD Exchange Rate -->
+                            <div class="input-group">
+                                <label>美金匯率 (RMB/USD)</label>
+                                <input type="number" class="input-control" id="exchangeRate" value="7.2" step="0.01" min="1" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- Morocco DPP Rate (%) -->
+                            <div class="input-group">
+                                <label>摩洛哥 DPP 稅率 (%)</label>
+                                <input type="number" class="input-control" id="dppMoroccoRate" value="52" step="1" min="0" max="100" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- Colombia DPP Rate (%) -->
+                            <div class="input-group">
+                                <label>哥倫比亞 DPP 稅率 (%)</label>
+                                <input type="number" class="input-control" id="dppColombiaRate" value="19" step="1" min="0" max="100" oninput="updateGlobalSettings()">
+                            </div>
+
+                            <!-- Exclude Shipping Fee Toggle Switch -->
+                            <div class="input-group" style="justify-content: center; align-items: flex-start; height: 100%;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; user-select: none; margin-top: 1.35rem;">
+                                    <input type="checkbox" id="excludeShippingToggle" onchange="toggleExcludeShipping()" style="width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;">
+                                    <span style="font-size: 0.88rem; font-weight: 600; color: var(--text-main);">最終售價扣除運費 (不含運報價)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Product Database -->
-                <div class="drop-zone" id="productsDropZone">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <h3 id="prodTitle">2. 匯入「速賣通價格計算工具.xlsx」</h3>
-                    <p>點擊選取或拖入包含商品型號及成本的產品表</p>
-                    <div class="file-info" id="productsFileInfo">已讀取工作表資料</div>
-                    <input type="file" id="productsFileInput" style="display:none" accept=".xlsx, .xls">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Dashboard - Visible after files loaded -->
-    <div class="dashboard-content" id="dashboard">
-        <!-- Global Parameter Settings Card (Button Controlled, Default Hidden) -->
-        <div class="glass-card theme-card-cyan collapsible-card panel-hidden" id="sec-global" style="position: relative; z-index: 30;">
-            <div class="collapsible-header" onclick="toggleModule('sec-global')">
-                <div class="collapsible-title-wrap">
-                    <h2 class="collapsible-title" style="color: var(--accent-cyan);">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:19px; height:19px; stroke:var(--accent-cyan);">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                        </svg>
-                        ⚙️ 全球核心參數設定
-                    </h2>
-                    <span class="collapsible-badge">國家・重量・費率・匯率・折扣</span>
-                </div>
-                <span class="panel-close-btn">收合 ✕</span>
-            </div>
-            <div class="collapsible-body" style="padding-top: 0.75rem;">
-                <div class="config-grid">
-                    <!-- Advanced Multi-Select Country Selector -->
-                    <div class="input-group">
-                        <label>目的地國家/地區</label>
-                        <div class="custom-dropdown" id="countryDropdownContainer">
-                            <div class="dropdown-trigger" id="countryDropdownTrigger">
-                                <span>選擇國家...</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                <!-- Product Cost Table Section (Same Unified Page) -->
+                <div class="catalog-table-section" style="position: relative; z-index: 15;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.9rem;">
+                        <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+                            <h2 style="font-size: 1.08rem; font-family:'Outfit','Noto Sans TC',sans-serif; font-weight: 700; color: var(--primary); margin: 0;">
+                                📋 商品成本表
+                            </h2>
+                            <span class="collapsible-badge">Xhorse &amp; Autel 2026-10-22 最新價格表</span>
+                            <div style="display: flex; gap: 0.3rem; background: #f1f5f9; border: 1px solid var(--glass-border); padding: 3px; border-radius: 999px; margin-left: 0.25rem;">
+                                <button id="viewPricingBtn" class="tab-btn active" onclick="setViewMode('pricing')" style="border: none; border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.8rem;">📊 成本與定價試算</button>
+                                <button id="viewCompetitorBtn" class="tab-btn" onclick="setViewMode('competitor')" style="border: none; border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.8rem;">⚔️ 對手利潤分析</button>
+                            </div>
+                        </div>
+                        <div class="search-bulk-panel">
+                            <div class="search-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
+                                <input type="text" class="input-control search-input" id="searchBar" placeholder="搜尋商品編號..." oninput="handleSearch()">
                             </div>
-                            <div class="dropdown-menu" id="countryDropdownMenu" style="display: none;">
-                                <div class="dropdown-search-container">
-                                    <input type="text" id="countrySearch" placeholder="搜尋國家 (中文/英文)..." oninput="handleCountrySearch(this.value)">
-                                </div>
-                                <div class="dropdown-actions">
-                                    <button class="dropdown-action-btn" onclick="toggleAllCountriesSelect(true)">全選</button>
-                                    <button class="dropdown-action-btn" onclick="toggleAllCountriesSelect(false)">全清</button>
-                                    <button class="dropdown-action-btn" onclick="selectDefaultPopularCountries()">預設熱門</button>
-                                </div>
-                                <div class="dropdown-items" id="countryDropdownItems">
-                                    <!-- Populated dynamically -->
-                                </div>
-                            </div>
+
+                            <!-- Reset Settings Button -->
+                            <button class="btn btn-cyan" onclick="resetAllOverrides()" title="將所有手動微調過的價格/利潤/重量與活動折扣重置為全球核心參數" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;">
+                                重置為全域參數
+                            </button>
+
+                            <!-- Bulk Export Button -->
+                            <button class="btn" id="exportBtn" onclick="exportCalculations()" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;">
+                                匯出 Excel
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Goods Type -->
-                    <div class="input-group">
-                        <label>物流貨物類型</label>
-                        <div class="toggle-group">
-                            <button class="toggle-btn active" id="typeGeneral" onclick="setCargoType(false)">普貨 (小包)</button>
-                            <button class="toggle-btn" id="typeSpecial" onclick="setCargoType(true)">非普貨 (含電)</button>
+                    <!-- Sheet Selector -->
+                    <div class="tab-section" style="margin-bottom: 0.85rem;">
+                        <div class="tabs" id="sheetTabs">
+                            <!-- Populated dynamically -->
                         </div>
                     </div>
 
-                    <!-- Default Weight (kg) -->
-                    <div class="input-group">
-                        <label>商品預設重量 (KG)</label>
-                        <input type="number" class="input-control" id="defaultWeight" value="0.04" step="0.01" min="0.001" oninput="updateGlobalSettings()">
+                    <!-- Product Pricing Table -->
+                    <div class="table-container">
+                        <table id="productTable">
+                            <thead id="tableHeader">
+                                <tr>
+                                    <th style="width: 40px; text-align: center;">展開</th>
+                                    <th>商品工作表</th>
+                                    <th>商品編號</th>
+                                    <th>採購成本 (RMB)</th>
+                                    <th>商品重量 (KG)</th>
+                                    <th>活動折扣 (%)</th>
+                                    <th>平台手續 (%)</th>
+                                    <th>無憂標準運費 (RMB)</th>
+                                    <th>自訂售價 (RMB)</th>
+                                    <th>實際利潤 (%)</th>
+                                    <th>折後價格 (RMB / USD)</th>
+                                    <th>打折前價格 (RMB / USD)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <tr>
+                                    <td colspan="12" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">載入最新商品成本表中...</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
 
-                    <!-- Domestic Shipping (RMB) -->
-                    <div class="input-group">
-                        <label>預設國內運費 (RMB)</label>
-                        <input type="number" class="input-control" id="domesticShipping" value="0" step="0.1" min="0" oninput="updateGlobalSettings()">
-                    </div>
-
-                    <!-- Customs Declaration Fee (RMB) -->
-                    <div class="input-group">
-                        <label>預設海關報關費 (RMB)</label>
-                        <input type="number" class="input-control" id="customsFee" value="0" step="0.1" min="0" oninput="updateGlobalSettings()">
-                    </div>
-
-                    <!-- Platform Fee Rate (%) -->
-                    <div class="input-group">
-                        <label>預設平台費率 (%)</label>
-                        <input type="number" class="input-control" id="platformFeeRate" value="10" step="0.1" min="0" max="99" oninput="updateGlobalSettings()">
-                    </div>
-
-                    <!-- Default Activity Campaign Discount (%) -->
-                    <div class="input-group">
-                        <label>預設活動折扣 (%)</label>
-                        <input type="number" class="input-control" id="defaultActivityDiscount" value="0" step="1" min="0" max="100" oninput="updateGlobalSettings()">
-                    </div>
-
-                    <!-- Shipping Extra Discount (%) -->
-                    <div class="input-group">
-                        <label>無憂額外折扣 (%) (選填)</label>
-                        <input type="number" class="input-control" id="extraDiscount" value="0" step="1" min="0" max="100" placeholder="例如: 5" oninput="updateGlobalSettings()">
-                    </div>
-
-                    <!-- Target Profit Margin (%) -->
-                    <div class="input-group">
-                        <label>預設實際利潤 (%)</label>
-                        <input type="number" class="input-control" id="targetMargin" value="20" step="1" min="-99" max="99" oninput="updateGlobalSettings()">
-                    </div>
-
-                    <!-- USD Exchange Rate -->
-                    <div class="input-group">
-                        <label>美金匯率 (RMB/USD)</label>
-                        <input type="number" class="input-control" id="exchangeRate" value="7.2" step="0.01" min="1" oninput="updateGlobalSettings()">
-                    </div>
-
-                    <!-- Morocco DPP Rate (%) -->
-                    <div class="input-group">
-                        <label>摩洛哥 DPP 稅率 (%)</label>
-                        <input type="number" class="input-control" id="dppMoroccoRate" value="52" step="1" min="0" max="100" oninput="updateGlobalSettings()">
-                    </div>
-
-                    <!-- Colombia DPP Rate (%) -->
-                    <div class="input-group">
-                        <label>哥倫比亞 DPP 稅率 (%)</label>
-                        <input type="number" class="input-control" id="dppColombiaRate" value="19" step="1" min="0" max="100" oninput="updateGlobalSettings()">
-                    </div>
-
-                    <!-- Exclude Shipping Fee Toggle Switch -->
-                    <div class="input-group" style="justify-content: center; align-items: flex-start; height: 100%;">
-                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; user-select: none; margin-top: 1.35rem;">
-                            <input type="checkbox" id="excludeShippingToggle" onchange="toggleExcludeShipping()" style="width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;">
-                            <span style="font-size: 0.88rem; font-weight: 600; color: var(--text-main);">最終售價扣除運費 (不含運報價)</span>
-                        </label>
+                    <!-- Table Pagination -->
+                    <div class="pagination-container">
+                        <div class="pagination-info" id="paginationInfo">顯示第 0 至 0 筆，共 0 筆</div>
+                        <div class="pagination-controls" id="paginationControls">
+                            <!-- Pagination buttons -->
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    </section>
+</div>
 
-        <!-- Product Table & Batch Workspace (Button Controlled) -->
-        <div class="glass-card theme-card-primary collapsible-card" id="sec-table" style="position: relative; z-index: 15;">
-            <div class="collapsible-header" onclick="toggleModule('sec-table')">
-                <div class="collapsible-title-wrap">
-                    <h2 class="collapsible-title" style="color: var(--primary);">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:19px; height:19px; stroke:var(--primary);">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                        </svg>
-                        📋 批量商品定價與對手分析表
-                    </h2>
-                    <span class="collapsible-badge">Xhorse &amp; Autel 2026-10-22 最新價格表</span>
+<!-- Formula Reference Modal -->
+<div class="modal-backdrop" id="formulaModal" onclick="if(event.target === this) toggleFormulaModal(false)">
+    <div class="modal-box">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid #e2e8f0;">
+            <h3 style="font-family: 'Outfit','Noto Sans TC',sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--primary); margin: 0;">📐 速賣通官方標準定價公式說明</h3>
+            <button class="panel-close-btn" onclick="toggleFormulaModal(false)">關閉 ✕</button>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; font-size: 0.85rem; line-height: 1.6;">
+            <div style="border-left: 3px solid var(--accent-green); padding-left: 0.85rem;">
+                <strong style="color: var(--accent-green);">1. 買家實付【折後特價 (USD)】</strong>
+                <div style="font-family: 'Outfit', monospace; font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-top: 0.25rem;">
+                    特價 (USD) = 總成本 × (1 + 實際利潤%) ÷ 匯率（不含運再扣運費）
                 </div>
-                <span class="panel-close-btn">收合 ✕</span>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">
+                    * 總成本 (含平台佣金) = (進貨價 + 國內運費 + 無憂標準運費 + 報關費) ÷ (1 - 平台費率%)
+                </div>
             </div>
-            <div class="collapsible-body" style="padding-top: 0.75rem;">
-                <!-- View Mode Toggle -->
-                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--glass-border);">
-                    <div style="display: flex; gap: 0.4rem; background: #f1f5f9; border: 1px solid var(--glass-border); padding: 3px; border-radius: 30px; width: fit-content;">
-                        <button id="viewPricingBtn" class="tab-btn active" onclick="setViewMode('pricing')" style="border: none; border-radius: 20px;">📊 跨境定價與批量試算</button>
-                        <button id="viewCompetitorBtn" class="tab-btn" onclick="setViewMode('competitor')" style="border: none; border-radius: 20px;">⚔️ 競爭對手利潤分析</button>
-                    </div>
-                    <div class="search-bulk-panel">
-                        <div class="search-wrapper">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                            <input type="text" class="input-control search-input" id="searchBar" placeholder="搜尋商品編號..." oninput="handleSearch()">
-                        </div>
-
-                        <!-- Reset Settings Button -->
-                        <button class="btn btn-cyan" onclick="resetAllOverrides()" title="將所有手動微調過的價格/利潤/重量與活動折扣重置為全球核心參數" style="padding: 0.5rem 1rem; font-size: 0.82rem;">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1-2 3.472M20 20v-5h-.581m0 0a8.003 8.003 0 01-15.357-2" />
-                            </svg>
-                            重置為全域參數
-                        </button>
-
-                        <!-- Bulk Export Button -->
-                        <button class="btn" id="exportBtn" onclick="exportCalculations()" style="padding: 0.5rem 1rem; font-size: 0.82rem;">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:16px; height:16px;">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                            </svg>
-                            批量匯出 Excel
-                        </button>
-                    </div>
+            <div style="border-left: 3px solid var(--accent-pink); padding-left: 0.85rem;">
+                <strong style="color: var(--accent-pink);">2. 促銷刊登【打折前上架原價 (USD)】</strong>
+                <div style="font-family: 'Outfit', monospace; font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-top: 0.25rem;">
+                    上架原價 (USD) = 商品折後價 (USD) ÷ [ (1 - 活動折扣%) × (1 - 額外折扣%) ]
                 </div>
-
-                <!-- Sheet Selector -->
-                <div class="tab-section" style="margin-bottom: 0.85rem;">
-                    <div class="tabs" id="sheetTabs">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-
-                <!-- Product Pricing Table -->
-                <div class="table-container">
-                    <table id="productTable">
-                        <thead id="tableHeader">
-                            <tr>
-                                <th style="width: 40px; text-align: center;">展開</th>
-                                <th>商品工作表</th>
-                                <th>商品編號</th>
-                                <th>採購成本 (RMB)</th>
-                                <th>商品重量 (KG)</th>
-                                <th>活動折扣 (%)</th>
-                                <th>平台手續 (%)</th>
-                                <th>無憂標準運費 (RMB)</th>
-                                <th>自訂售價 (RMB)</th>
-                                <th>實際利潤 (%)</th>
-                                <th>折後價格 (RMB / USD)</th>
-                                <th>打折前價格 (RMB / USD)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tableBody">
-                            <tr>
-                                <td colspan="12" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">選擇國家並等待表格數據渲染...</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Table Pagination -->
-                <div class="pagination-container">
-                    <div class="pagination-info" id="paginationInfo">顯示第 0 至 0 筆，共 0 筆</div>
-                    <div class="pagination-controls" id="paginationControls">
-                        <!-- Pagination buttons -->
-                    </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">
+                    * 符合速賣通規則：折扣僅套用於商品售價（運費不打折），多層折扣採折上折連乘計算。
                 </div>
             </div>
         </div>
@@ -4207,76 +4441,61 @@
         }
     }
 
-    // Button-based module visibility switcher (with localStorage persistence)
-    const ALL_MODULES = ['sec-manual', 'sec-table', 'sec-global', 'sec-currency', 'sec-formula', 'sec-upload'];
+    // 2-Page Workspace Navigation & Modal Controls
+    function switchMainPage(page) {
+        const pManual = document.getElementById('page-manual');
+        const pCatalog = document.getElementById('page-catalog');
+        const btnManual = document.getElementById('navPageManual');
+        const btnCatalog = document.getElementById('navPageCatalog');
+        if (!pManual || !pCatalog) return;
 
-    function syncModuleButton(secId) {
-        const el = document.getElementById(secId);
-        const btn = document.getElementById('btn-' + secId);
-        if (!el || !btn) return;
-        const isVisible = !el.classList.contains('panel-hidden');
-        btn.classList.toggle('active', isVisible);
+        if (page === 'catalog') {
+            pManual.classList.remove('active-page');
+            pCatalog.classList.add('active-page');
+            btnManual.classList.remove('active');
+            btnCatalog.classList.add('active');
+        } else {
+            pCatalog.classList.remove('active-page');
+            pManual.classList.add('active-page');
+            btnCatalog.classList.remove('active');
+            btnManual.classList.add('active');
+        }
+        try { localStorage.setItem('ae_calc_active_page_v3', page); } catch (e) {}
     }
 
-    function toggleModule(secId) {
-        const el = document.getElementById(secId);
-        if (!el) return;
-        el.classList.toggle('panel-hidden');
-        syncModuleButton(secId);
-        saveSectionStates();
+    function toggleCatalogParams() {
+        const bar = document.getElementById('catalogParamsBar');
+        const btn = document.getElementById('catalogParamsToggleBtn');
+        if (!bar) return;
+        const isCollapsed = bar.classList.toggle('params-collapsed');
+        if (btn) btn.innerText = isCollapsed ? '展開參數 ▼' : '收合參數 ▲';
+        try { localStorage.setItem('ae_calc_params_collapsed_v3', isCollapsed ? '1' : '0'); } catch (e) {}
     }
 
-    function toggleSection(secId) {
-        toggleModule(secId);
-    }
-
-    function setAllSections(expand) {
-        ALL_MODULES.forEach(id => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            if (expand) el.classList.remove('panel-hidden');
-            else el.classList.add('panel-hidden');
-            syncModuleButton(id);
-        });
-        saveSectionStates();
-    }
-
-    function saveSectionStates() {
-        try {
-            const states = {};
-            ALL_MODULES.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) states[id] = el.classList.contains('panel-hidden');
-            });
-            localStorage.setItem('ae_calc_modules_v2', JSON.stringify(states));
-        } catch (e) {}
+    function toggleFormulaModal(open) {
+        const modal = document.getElementById('formulaModal');
+        if (modal) modal.classList.toggle('open', !!open);
     }
 
     function restoreSectionStates() {
         try {
-            const raw = localStorage.getItem('ae_calc_modules_v2');
-            if (!raw) {
-                ALL_MODULES.forEach(syncModuleButton);
-                return;
+            const savedPage = localStorage.getItem('ae_calc_active_page_v3');
+            if (savedPage === 'catalog' || savedPage === 'manual') {
+                switchMainPage(savedPage);
             }
-            const states = JSON.parse(raw);
-            ALL_MODULES.forEach(id => {
-                const el = document.getElementById(id);
-                if (el && typeof states[id] === 'boolean') {
-                    if (states[id]) el.classList.add('panel-hidden');
-                    else el.classList.remove('panel-hidden');
-                }
-                syncModuleButton(id);
-            });
+            if (localStorage.getItem('ae_calc_params_collapsed_v3') === '1') {
+                const bar = document.getElementById('catalogParamsBar');
+                const btn = document.getElementById('catalogParamsToggleBtn');
+                if (bar) bar.classList.add('params-collapsed');
+                if (btn) btn.innerText = '展開參數 ▼';
+            }
         } catch (e) {}
     }
 
     function updateLiveRateBadge(rateVal, isLive) {
         const badge = document.getElementById('liveRateText');
         if (badge) {
-            badge.innerText = isLive
-                ? `今日即時匯率 1 USD = ¥${Number(rateVal).toFixed(4)}`
-                : `目前匯率 1 USD = ¥${Number(rateVal).toFixed(2)}`;
+            badge.innerText = `1 USD = ¥${Number(rateVal).toFixed(isLive ? 4 : 2)}`;
         }
     }
 
